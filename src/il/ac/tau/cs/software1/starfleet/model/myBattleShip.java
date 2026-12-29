@@ -3,6 +3,7 @@ package il.ac.tau.cs.software1.starfleet.model;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public abstract class myBattleShip extends mySpaceShip {
     protected List<Weapon> weapons;
@@ -35,5 +36,17 @@ public abstract class myBattleShip extends mySpaceShip {
 
     protected static int getCrewAnnualMaintenanceCost(Set<? extends CrewMember> crew, int crewFactor) {
         return crew.size() * crewFactor;
+    }
+
+    @Override
+    public String toString() {
+        String weaponsString = weapons.stream()
+                .map(Weapon::toString)
+                .collect(Collectors.joining(", "));
+
+        return """
+                %s
+                \tWeaponArray=[%s]""".formatted(
+                super.toString(), weaponsString);
     }
 }

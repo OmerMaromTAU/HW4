@@ -1,6 +1,7 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 public abstract class mySpaceShip implements Spaceship {
@@ -56,5 +57,40 @@ public abstract class mySpaceShip implements Spaceship {
     @Override
     public int getAnnualMaintenanceCost() {
         return annualMaintenanceCost;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (other instanceof mySpaceShip ss) {
+            return name.equals(ss.name);
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(name);
+    }
+
+    @Override
+    public String toString() {
+        return """
+                %s
+                \tName=%s
+                \tCommissionYear=%d
+                \tMaximalSpeed=%.1f
+                \tFirePower=%d
+                \tCrewMembers=%d
+                \tAnnualMaintenanceCost=%d""".formatted(
+                getClass().getSimpleName(),
+                name,
+                commissionYear,
+                maximalSpeed,
+                firePower,
+                crewMembers.size(),
+                getAnnualMaintenanceCost());
     }
 }
