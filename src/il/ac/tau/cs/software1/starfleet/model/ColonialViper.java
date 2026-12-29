@@ -17,10 +17,11 @@ public class ColonialViper extends myBattleShip {
 
 	public ColonialViper(String name, int commissionYear, float maximalSpeed, Set<CrewWoman> crewMembers,
 			List<Weapon> weapons) {
-		int annualMaintenanceCost = BASE_MAINTENANCE_COST +
-				getWeaponsAnnualMaintenanceCost(weapons) +
-				getCrewAnnualMaintenanceCost(crewMembers, MAINTENANCE_COST_CREW_MEMBER_FACTOR) +
-				getEnginesAnnualMaintenanceCost(maximalSpeed, MAINTENANCE_COST_ENGINE_SPEED_FACTOR);
-		super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost, weapons);
+		super(name, commissionYear, maximalSpeed, crewMembers,
+				BASE_MAINTENANCE_COST +
+						getWeaponsAnnualMaintenanceCost(weapons) +
+						getCrewAnnualMaintenanceCost(crewMembers, MAINTENANCE_COST_CREW_MEMBER_FACTOR) +
+						getEnginesAnnualMaintenanceCost(maximalSpeed, MAINTENANCE_COST_ENGINE_SPEED_FACTOR),
+				weapons);
 	}
 }

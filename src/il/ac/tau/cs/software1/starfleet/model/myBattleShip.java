@@ -15,10 +15,8 @@ public abstract class myBattleShip extends mySpaceShip {
             Set<? extends CrewMember> crewMembers,
             int annualMaintenanceCost,
             List<Weapon> weapons) {
-        int extraFirePower = weapons.stream()
-                .mapToInt(Weapon::getFirePower)
-                .sum();
-        super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost, extraFirePower);
+        super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost,
+                weapons.stream().mapToInt(Weapon::getFirePower).sum());
         this.weapons = new ArrayList<>(weapons);
     }
 

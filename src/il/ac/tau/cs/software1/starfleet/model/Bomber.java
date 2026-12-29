@@ -17,9 +17,9 @@ public class Bomber extends myBattleShip {
 
 	public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers,
 			List<Weapon> weapons, int numberOfTechnicians) {
-		int weaponsAnnualMaintenanceCost = getWeaponsAnnualMaintenanceCost(weapons) * (10 - numberOfTechnicians) / 10;
-		int annualMaintenanceCost = BASE_MAINTENANCE_COST + weaponsAnnualMaintenanceCost;
-		super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost, weapons);
+		super(name, commissionYear, maximalSpeed, crewMembers,
+				BASE_MAINTENANCE_COST + getWeaponsAnnualMaintenanceCost(weapons) * (10 - numberOfTechnicians) / 10,
+				weapons);
 		this.numberOfTechnicians = numberOfTechnicians;
 	}
 

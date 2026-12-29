@@ -25,10 +25,11 @@ public class TransportShip extends mySpaceShip {
 			Set<CrewMember> crewMembers,
 			int cargoCapacity,
 			int passengerCapacity) {
-		int annualMaintenanceCost = BASE_MAINTENANCE_COST +
-				cargoCapacity * MAINTENANCE_COST_PER_MEGATON_CARGO_CAPACITY +
-				passengerCapacity * MAINTENANCE_COST_PER_PASSENGER_CAPACITY;
-		super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost, 0);
+		super(name, commissionYear, maximalSpeed, crewMembers,
+				BASE_MAINTENANCE_COST +
+						cargoCapacity * MAINTENANCE_COST_PER_MEGATON_CARGO_CAPACITY +
+						passengerCapacity * MAINTENANCE_COST_PER_PASSENGER_CAPACITY,
+				0);
 		this.cargoCapacity = cargoCapacity;
 		this.passengerCapacity = passengerCapacity;
 	}

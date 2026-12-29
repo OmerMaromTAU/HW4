@@ -18,9 +18,10 @@ public class Fighter extends myBattleShip {
 	// CrewMember>
 	public Fighter(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers,
 			List<Weapon> weapons) {
-		int annualMaintenanceCost = BASE_MAINTENANCE_COST +
-				getWeaponsAnnualMaintenanceCost(weapons) +
-				getEnginesAnnualMaintenanceCost(maximalSpeed, MAINTENANCE_COST_ENGINE_SPEED_FACTOR);
-		super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost, weapons);
+		super(name, commissionYear, maximalSpeed, crewMembers,
+				BASE_MAINTENANCE_COST +
+						getWeaponsAnnualMaintenanceCost(weapons) +
+						getEnginesAnnualMaintenanceCost(maximalSpeed, MAINTENANCE_COST_ENGINE_SPEED_FACTOR),
+				weapons);
 	}
 }
